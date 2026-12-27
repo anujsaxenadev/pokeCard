@@ -1,10 +1,14 @@
 # PokéCard
 
+![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?style=flat-square&logo=python&logoColor=white)
+![Rich](https://img.shields.io/badge/CLI-Rich-4B8BBE?style=flat-square)
+![Tests](https://img.shields.io/badge/tests-22%20passing-brightgreen?style=flat-square)
+
 Draw a random Pokémon Trading Card Game card in your terminal.
 
-![PokéCard demo](pokeCard.png)
-
 **Live demo:** https://anujsaxenadev.github.io/pokeCard/
+
+![PokéCard demo](pokeCard.png)
 
 ## Run
 
@@ -28,10 +32,3 @@ Set `POKEMONTCG_API_KEY` for higher rate limits.
 uv run pytest
 uv run mypy
 ```
-
-## Project layout
-
-- `pokecard/domain` — card models, errors, ports and `CardDrawService`
-- `pokecard/infrastructure` — pokemontcg.io client, image downloader, system opener
-- `pokecard/presentation` — command line interface and Rich renderer
-- `docs/` — static web demo (GitHub Pages)

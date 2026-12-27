@@ -1,0 +1,37 @@
+[build-system]
+requires = ["hatchling>=1.27.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pokecard"
+version = "2.0.0"
+description = "Draw a random Pokemon Trading Card Game card in your terminal."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "requests>=2.32.5",
+    "rich>=15.0.0",
+]
+
+[project.scripts]
+pokecard = "pokecard.presentation.cli:main"
+
+[dependency-groups]
+dev = [
+    "mypy>=1.19.1",
+    "pytest>=8.4.2",
+    "types-requests>=2.32.4.20260107",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["pokecard"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+warn_unreachable = true
+files = ["pokecard", "tests"]

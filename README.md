@@ -1,9 +1,37 @@
-# pokeCard
-Generate Pokemon Cards by typing their names.
-A simple Python code that uses [pokemontcg API](https://pokemontcg.io/) to retrieve the Information about the Pokemon.
+# PokéCard
 
-![pokeCard](https://raw.githubusercontent.com/anujsaxenadev/pokeCard/master/pokeCard.png "pokeCard")
+Draw a random Pokémon Trading Card Game card in your terminal.
 
-This Program is randomly generating cards from this api so there is a high probablity that a new card will appear next time you search for that pokemon.
+![PokéCard demo](pokeCard.png)
 
-![pokemon](https://raw.githubusercontent.com/anujsaxenadev/pokeCard/master/pokemon.png "pokemon")
+**Live demo:** https://anujsaxenadev.github.io/pokeCard/
+
+## Run
+
+Needs Python 3.11+ and [uv](https://docs.astral.sh/uv/).
+
+```bash
+uv sync
+uv run pokecard pikachu
+uv run pokecard charizard --open
+uv run pokecard "Mr. Mime" --out my-cards
+```
+
+Options: `--out DIR` (default `cards`), `--open`, `--version`, `--help`.
+
+The app uses the pokemontcg.io v2 API and retries busy responses.
+Set `POKEMONTCG_API_KEY` for higher rate limits.
+
+## Test and typecheck
+
+```bash
+uv run pytest
+uv run mypy
+```
+
+## Project layout
+
+- `pokecard/domain` — card models, errors, ports and `CardDrawService`
+- `pokecard/infrastructure` — pokemontcg.io client, image downloader, system opener
+- `pokecard/presentation` — command line interface and Rich renderer
+- `docs/` — static web demo (GitHub Pages)
